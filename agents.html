@@ -531,6 +531,32 @@ body{margin:0}
 @media (max-width:860px){.top-l,.top-r{min-height:0}.top::after{margin-top:22px}}
 main{padding-top:28px}
 .shot img{width:100%;height:auto}
+
+/* ---- Footer, same as the homepage ---- */
+.foot-wrap{max-width:1240px;margin:56px auto 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;color:var(--ink)}
+.foot-wrap *{box-sizing:border-box}
+.site-foot p{margin:0}
+.brandrow{display:flex;align-items:center;gap:14px;border-top:1px solid var(--rule);padding-top:16px}
+.brandrow .mark{width:40px;height:40px;flex:none;display:block}
+.brandname{font-family:var(--f-display);font-weight:800;font-stretch:82%;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(26px,3vw,40px);line-height:1}
+.brandname .dot{color:var(--accent)}
+.frow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;margin-top:64px}
+.frow>div{border-top:1px solid var(--rule);padding-top:14px;min-width:0}
+.frow+.frow{margin-top:48px}
+.flabel{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+.where,.fnote{font-size:17px;line-height:1.5}
+.fnav{display:flex;flex-direction:column;gap:2px}
+.flink{font-size:17px;line-height:1.5;color:var(--ink);text-decoration:none}
+.flink:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.fsmall{margin-top:6px!important;color:var(--muted)}
+.site-foot .mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.site-foot .addr{font-size:17px;user-select:all;overflow-wrap:anywhere}
+.site-foot .copy{font-family:var(--f-mono);font-size:12px;padding:3px 10px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);cursor:pointer;border-radius:0}
+.site-foot .copy:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.site-foot .copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.site-foot .write{margin-top:6px!important;font-size:15px;color:var(--muted)}
+@media (max-width:860px){.frow{grid-template-columns:1fr 1fr;row-gap:28px;margin-top:44px}.foot-wrap{margin-top:44px}}
+@media (max-width:520px){.frow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -668,8 +694,28 @@ main{padding-top:28px}
 
 
   <nav class="pager" id="pager" aria-label="Subpages"></nav>
-  <p class="conf">Demo content is synthetic: names, policies, clients and numbers are examples. Results describe my own work and contain no employer data. &copy; Minh Tuan Truong</p>
 </main>
+<footer class="site-foot foot-wrap">
+  <div class="brandrow">
+    <svg class="mark" viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="#0F2340"/><rect x="42" y="0" width="16" height="16" fill="#E0661A"/></svg>
+    <span class="brandname">Minh Tuan Truong<span class="dot">.</span></span>
+  </div>
+  <div class="frow">
+    <div><p class="flabel">Connect</p></div>
+    <div><p class="where">Zürich metropolitan region, Switzerland</p></div>
+    <div>
+      <div class="mail"><span id="email" class="addr">mtuan.truong@gmail.com</span><button type="button" id="copyEmail" class="copy">Copy</button></div>
+      <p class="write">Write to me. I reply within a few days.</p>
+    </div>
+    <div class="fnav"><a class="flink" href="https://www.linkedin.com/in/mttruong6" target="_blank" rel="noopener">LinkedIn</a><a class="flink" href="https://github.com/mtuantruong" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+  <div class="frow">
+    <div><p class="flabel">Navigation &amp; Legal</p></div>
+    <div class="fnav"><a class="flink" href="/">Home</a><a class="flink" href="/#projects">Projects</a><a class="flink" href="#use">How I use AI</a><a class="flink" href="/#work">Impact</a></div>
+    <div class="fnav"><a class="flink" href="/#privacy">Privacy Policy</a></div>
+    <div><p class="fnote">&copy; 2026 Minh Tuan Truong</p><p class="fnote fsmall">Demo content is synthetic. Results describe my own work and contain no employer data.</p></div>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -942,6 +988,11 @@ function openHash(){const h=(location.hash||"").slice(1); const alias={take:"use
   const x=secs.find(y=>slug(y.dataset.ch)===hh); show(x?x.dataset.ch:order[0],true)}
 openHash();
 addEventListener("hashchange",openHash);
+(function(){const b=document.getElementById("copyEmail"); if(!b) return;
+  b.addEventListener("click",()=>{const t=document.getElementById("email").textContent;
+    const done=()=>{b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1800)};
+    try{ navigator.clipboard.writeText(t).then(done,()=>{b.textContent="Select it";setTimeout(()=>b.textContent="Copy",1800)}) }catch(e){} })})();
+
 })();
 </script>
 
