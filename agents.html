@@ -478,6 +478,56 @@ body{margin:0}
 .top,.top *,main{box-sizing:border-box}
 .top .nav{gap:0}
 @media (max-width:860px){.top .nav{gap:4px 16px}}
+
+/* ---- Company panels (roadmap, "In a company"): same design system as the site ---- */
+.medmode{--bg:#0f2137;--soft:#16294a;--ink:#f3f5f9;--muted:#b4c0d6;--line:#2c4066;--accent:#ff7a4d;--accent-soft:#2a2430;--accent-ink:#ff9b75;--gold:#ff7a4d;--med:#f3f5f9;--med-soft:#16294a;--med-ink:#f3f5f9;
+  --f-display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  font-weight:400;letter-spacing:0}
+:root[data-theme="dark"] .medmode{--bg:#0b0e13;--soft:#121720;--line:#262a31;--med-soft:#151b26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .medmode{--bg:#0b0e13;--soft:#121720;--line:#262a31;--med-soft:#151b26}}
+.medmode h1,.medmode h2,.medmode h3,.medmode b,.medmode .t,.medmode .kpi b{font-weight:500;letter-spacing:-.01em}
+.medbox .sec,.medmode .sec{font-weight:400;letter-spacing:-.025em}
+.medmode .lab,.medmode .k,.medmode .eyebrow,.medmode .lane b,.medmode .rs .n,.medmode .pane h4,.medmode .pill,.medmode .st{text-transform:none;letter-spacing:0;font-family:var(--f-mono);font-weight:400;font-size:.76rem}
+.medmode .eyebrow::before,.medmode .pill.p-prop::before{content:none}
+.medbox{border-radius:0;border:1px solid var(--line)}
+.medmode.proj,.medmode .card,.medmode .step,.medmode .detail,.medmode .pane,.medmode .rowb,.medmode .lane,.medmode .rs,.medmode .draft,.medmode details,.medmode .chat,.medmode .msg,.medmode .switch,.medmode .switch button,.medmode .sug button,.medmode .ask-f input,.medmode .ask-f button{border-radius:0}
+.medmode .rs{border-color:var(--line)!important;background:transparent}
+.medmode .rs:hover{border-color:var(--muted)!important}
+.medmode .rs[aria-pressed="true"]{background:transparent;color:var(--ink);border-color:var(--line)!important;box-shadow:inset 0 3px 0 var(--accent)}
+.medmode .rs[aria-pressed="true"] .n{color:var(--accent)}
+.medmode .rs small{opacity:1;color:var(--muted)}
+.medmode .loop{border-color:var(--muted)}
+.medmode .detail,.medmode #road-detail{border-color:var(--line)!important;border-top:1px solid var(--ink)!important}
+.medmode .detail .lab{color:var(--accent-ink)}
+.medmode .kpi::before{background:var(--accent)}
+.medmode .approve{font-family:var(--f-mono);text-transform:none;letter-spacing:0;font-size:.8rem;border:1px solid var(--ink);border-radius:0}
+.medmode .approve::after{color:var(--accent)}
+.medmode .switch button{text-transform:none;letter-spacing:0;font-family:var(--f-mono);font-size:.8rem;font-weight:500}
+.medmode .switch button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.medmode .st.done{background:var(--accent);color:#fff}
+.medmode .chat-top{background:var(--soft);border-bottom:1px solid var(--accent);letter-spacing:0;font-weight:500}
+.medmode .chat-top small,.medmode .msg .src{text-transform:none;letter-spacing:0;font-family:var(--f-mono);font-size:.74rem}
+.medmode .msg .src{color:var(--accent-ink)}
+.medmode .msg.u{background:var(--soft);border:1px solid var(--line)}
+.medmode .ask-f button{text-transform:none;letter-spacing:0;font-family:var(--f-mono);font-size:.8rem}
+.medmode .brief{border-color:var(--accent);border-radius:0}
+.medmode .note,.medmode .detail p,.medmode .plain li,.medmode .lane ol{color:var(--ink)}
+.medmode .lede{color:var(--muted)}
+.proj.medmode .switch button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.proj.medmode .switch button{color:var(--muted)}
+
+.medmode .rs{position:relative;overflow:hidden;padding-bottom:16px}
+.rbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+.rbar i{display:block;height:100%;width:0;background:var(--accent)}
+.rs.past .rbar i{width:100%;background:var(--muted)}
+.road.paused .rbar i{animation-play-state:paused!important}
+@keyframes rfill{from{width:0}to{width:100%}}
+.road-hint{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);margin:12px 0 0}
+
+.top-l,.top-r{min-height:137px}
+.top::after{content:"";grid-column:1 / -1;border-top:1px solid var(--rule)}
+@media (max-width:860px){.top-l,.top-r{min-height:0}.top::after{margin-top:22px}}
+main{padding-top:28px}
 </style>
 </head>
 <body>
@@ -490,7 +540,6 @@ body{margin:0}
   <div class="top-r">
     <div class="navcol">
       <nav class="nav" id="tabs" aria-label="Subpages"></nav>
-      <a class="home" href="/">&larr; tuantruong.fyi</a>
     </div>
     <div class="prefs">
       <button type="button" id="themeBtn" class="tswitch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span class="ic ic-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ic ic-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></span><span class="knob" aria-hidden="true"></span></button>
@@ -569,6 +618,7 @@ body{margin:0}
   <div class="road" id="road"></div>
   <div class="loop"><span>↺ Then the cycle starts again with the next process. What scaled becomes the new standard.</span></div>
   <div class="detail" id="road-detail" style="border-color:#c5d8ee"></div>
+  <p class="road-hint">Runs through the steps on its own. Click any step to jump to it; hover over the panel to pause.</p>
   </div>
   <details class="fold fad" open><summary>How I apply these steps in practice</summary>
     <table class="tools">
@@ -781,8 +831,8 @@ function teamFlow(){ if(_tf) return _tf;
   fw.append(f); _tf.append(fw,d,aud,ctl,msg); draw(); return _tf }
 
 function m3(o){
-  o.append(para("From submission to review meeting: a submission arrives, the agent checks it and flags obvious errors, compares it with the previous version and suggests questions. Once a controller approves, it writes a one-page briefing for the review meeting with the country or Business Unit head."));
-  o.append(el("div",{class:"lanes"},'<div class="lane"><b>Location</b><ol><li>Uploads its submission</li></ol></div><div class="lane"><b>Agent</b><ol><li>Checks it and flags obvious errors</li><li>Compares with the previous version</li><li>Suggests questions</li><li>After approval: writes the one-page briefing</li></ol></div><div class="lane"><b>Controlling</b><ol><li>Reviews, edits and approves</li><li>Goes into the review meeting prepared</li></ol></div>'));
+  o.append(para("From submission to review meeting: a submission arrives, the agent checks it and flags obvious errors, compares it with the previous version and suggests questions. Once a controller approves, it writes a one-page briefing for the review meeting with the country or business unit head."));
+  o.append(el("div",{class:"lanes"},'<div class="lane"><b>Team</b><ol><li>Uploads its submission</li></ol></div><div class="lane"><b>Agent</b><ol><li>Checks it and flags obvious errors</li><li>Compares with the previous version</li><li>Suggests questions</li><li>After approval: writes the one-page briefing</li></ol></div><div class="lane"><b>Controlling</b><ol><li>Reviews, edits and approves</li><li>Goes into the review meeting prepared</li></ol></div>'));
   const w=el("div",{class:"inbox"}), l=el("div",{class:"rows"}), p=el("div",{class:"pane"});
   const show=i=>{const r=inbox[i];
     p.innerHTML=`<h4>Checks and flags</h4><ul>${r.ex.map(x=>`<li>${x}</li>`).join("")}</ul><h4>Versus version 1</h4><div class="cmp">${r.cmp.map(c=>`<span>${c[0]} <b>${c[1]}</b></span>`).join("")}</div><h4>Suggested questions</h4><p class="draft">${r.q}</p>`;
@@ -807,8 +857,22 @@ P.forEach((p,i)=>{const b=el("button",{class:"ptab",role:"tab"},`<small>PROJECT 
 $("#v-built").onclick=()=>{view="built";drawProject()}; $("#v-med").onclick=()=>{view="med";drawProject()};
 
 /* ---------- roadmap + iceberg ---------- */
-function drawRoad(sel){const r=$("#road");r.innerHTML="";road.forEach((s,i)=>{const b=el("button",{class:"rs","aria-pressed":i===sel},`<span class="n">STEP ${i}</span><b>${s[0]}</b><small>${s[1]}</small>`);b.onclick=()=>drawRoad(i);r.append(b)});
-  $("#road-detail").innerHTML=`<p><span class="lab">What</span>${road[sel][2]}</p><p><span class="lab">Measure</span>${road[sel][3]}</p>`+(road[sel][4]?`<p style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px"><span class="lab">What I did at my current company</span>${road[sel][4]}</p>`:"")}
+let roadSel=0; const ROAD_MS=4500, roadRM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function roadOn(){const sec=$('section[data-ch="rollout"]'); return sec&&!sec.hidden&&document.visibilityState==="visible"}
+function drawRoad(sel){roadSel=sel; const r=$("#road");r.innerHTML="";
+  road.forEach((s,i)=>{const b=el("button",{class:"rs"+(i<sel?" past":""),"aria-pressed":i===sel},`<span class="n">Step ${i}</span><b>${s[0]}</b><small>${s[1]}</small><span class="rbar" aria-hidden="true"><i></i></span>`);b.onclick=()=>drawRoad(i);r.append(b)});
+  $("#road-detail").innerHTML=`<p><span class="lab">What</span>${road[sel][2]}</p><p><span class="lab">Measure</span>${road[sel][3]}</p>`+(road[sel][4]?`<p style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px"><span class="lab">What I did at my current company</span>${road[sel][4]}</p>`:"");
+  runRoad()}
+function runRoad(){const bar=$('#road .rs[aria-pressed="true"] .rbar i'); if(!bar) return;
+  if(roadRM){bar.style.width="100%";return}
+  bar.style.animation="none"; void bar.offsetWidth;
+  if(!roadOn()) return;
+  bar.style.animation=`rfill ${ROAD_MS}ms linear forwards`;
+  bar.onanimationend=()=>{ if(roadOn()) drawRoad((roadSel+1)%road.length) }}
+document.addEventListener("visibilitychange",()=>{ if(roadOn()) runRoad() });
+(function(){const r=$("#road"); if(!r) return; const box=r.closest(".medbox")||r;
+  box.addEventListener("mouseenter",()=>r.classList.add("paused")); box.addEventListener("mouseleave",()=>r.classList.remove("paused"));
+  box.addEventListener("mousemove",()=>r.classList.add("paused"),{passive:true})})();
 function drawIce(sel){
   const top=112,H=[57.5,57.5,57.5,57.5,175],Y=[112,169.5,227,284.5,342],shades=["#e6eaf2","#d8deea","#cad2e2","#bcc6da","#7d8db3"];
   const body="186,112 352,112 380,146 408,190 434,236 458,280 470,312 466,340 452,370 430,402 404,432 372,458 336,480 300,496 262,492 226,480 194,460 166,432 140,402 116,370 92,338 80,312 90,280 112,236 136,190 160,146";
@@ -854,6 +918,7 @@ function show(ch,top,push){
     (nx?`<a class="nx" href="#${slug(nx.dataset.ch)}" data-ch="${nx.dataset.ch}"><small>Next &rarr;</small><b>${nx.dataset.name}</b></a>`:`<a class="nx" href="/"><small>Done &rarr;</small><b>Back to tuantruong.fyi</b></a>`);
   $$("#pager a[data-ch]").forEach(a=>a.onclick=e=>{e.preventDefault(); show(a.dataset.ch,true,true)});
   if(ch==="use") requestAnimationFrame(placeIce);
+  if(ch==="rollout") requestAnimationFrame(runRoad);
   if(top) scrollTo(0,0);
   if(push){ try{history.replaceState(null,"","#"+(ch==="projects"?"project-"+(pi+1):slug(ch)))}catch(e){} }
 }
